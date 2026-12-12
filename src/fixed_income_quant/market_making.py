@@ -149,6 +149,8 @@ def quote_bond(
             bid = None
     if position > -parameters.inventory_limit:
         ask = _round_up(raw_ask, parameters.tick_size)
+        if ask <= 0:
+            ask = None
 
     return BondQuote(
         bid=bid,

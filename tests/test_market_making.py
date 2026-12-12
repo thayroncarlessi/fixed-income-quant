@@ -104,3 +104,14 @@ def test_quote_rejects_non_positive_mid(
             risk_model=risk_model,
             parameters=parameters,
         )
+
+
+def test_stressed_inventory_suppresses_nonpositive_ask() -> None:
+    quote = quote_bond(
+        mid_price=100,
+        inventory=10,
+        risk_model=BondRiskModel(5, 0.02),
+        parameters=QuoteParameters(0.2, 1, 1, 10),
+    )
+    assert quote.ask is None
+    assert quote.bid is None
